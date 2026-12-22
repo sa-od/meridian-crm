@@ -1,0 +1,76 @@
+import { useColumnDefinitionsFromObjectMetadata } from '@/object-metadata/hooks/useColumnDefinitionsFromObjectMetadata';
+import { useObjectMetadataItemById } from '@/object-metadata/hooks/useObjectMetadataItemById';
+import { currentRecordSortsComponentState } from '@/object-record/record-sort/states/currentRecordSortsComponentState';
+import { type RecordSort } from '@/object-record/record-sort/types/RecordSort';
+import { useAtomComponentStateCallbackState } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateCallbackState';
+import { useStore } from 'jotai';
+import { useCallback } from 'react';
+import { isDefined } from 'twenty-shared/utils';
+import { v7 } from 'uuid';
+import { ViewSortDirection } from '~/generated-metadata/graphql';
+
+type UseHandleToggleColumnSortProps = {
+  objectMetadataItemId: string;
+};
+
+export const useHandleToggleColumnSort = ({
+  objectMetadataItemId,
+}: UseHandleToggleColumnSortProps) => {
+  const { objectMetadataItem } = useObjectMetadataItemById({
+    objectId: objectMetadataItemId,
+  });
+
+  const { columnDefinitions } =
+    useColumnDefinitionsFromObjectMetadata(objectMetadataItem);
+
+  const currentRecordSortsCallbackState = useAtomComponentStateCallbackState(
+    currentRecordSortsComponentState,
+  );
+
+  const store = useStore();
+
+  const handleToggleColumnSort = useCallback(
+    ({
+      fieldMetadataId,
+      relationTargetFieldMetadataId,
+    }: {
+      fieldMetadataId: string;
+      relationTargetFieldMetadataId?: string;
+    }) => {
+      const correspondingColumnDefinition = columnDefinitions.find(
+        (columnDefinition) =>
+          columnDefinition.fieldMetadataId === fieldMetadataId,
+      );
+
+      if (!isDefined(correspondingColumnDefinition)) {
+        return;
+      }
+
+      const currentRecordSorts = store.get(currentRecordSortsCallbackState);
+
+      const existingSort = currentRecordSorts.find(
+        (sort) =>
+          sort.fieldMetadataId === fieldMetadataId &&
+          (sort.relationTargetFieldMetadataId ?? undefined) ===
+            relationTargetFieldMetadataId,
+      );
+
+      const newSort: RecordSort = {
+        ...existingSort,
+        id: existingSort?.id ?? v7(),
+        fieldMetadataId,
+        relationTargetFieldMetadataId,
+        direction: existingSort
+          ? existingSort.direction === ViewSortDirection.ASC
+            ? ViewSortDirection.DESC
+            : ViewSortDirection.ASC
+          : ViewSortDirection.ASC,
+      };
+
+      store.set(currentRecordSortsCallbackState, [newSort]);
+    },
+    [columnDefinitions, currentRecordSortsCallbackState, store],
+  );
+
+  return handleToggleColumnSort;
+};

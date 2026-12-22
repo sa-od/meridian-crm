@@ -1,0 +1,31 @@
+import { styled } from '@linaria/react';
+import { isNonEmptyString } from '@sniptt/guards';
+import { getUrlHostnameOrThrow, isValidUrl } from 'twenty-shared/utils';
+import { ChipLink } from 'twenty-ui/components/data-display';
+import { Tooltip } from 'twenty-ui/primitives/surfaces';
+
+import { TableCell } from '@/ui/layout/table/components/TableCell';
+import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
+
+const StyledLinkTrigger = styled.span`
+  display: inline-flex;
+  min-width: 0;
+`;
+
+type SettingsTableLinkCellProps = {
+  url?: string | null;
+};
+
+export const SettingsTableLinkCell = ({ url }: SettingsTableLinkCellProps) => (
+  <TableCell overflow="hidden" whiteSpace="nowrap">
+    {isNonEmptyString(url) && (
+      <Tooltip content={url} delay={TooltipDelay.mediumDelay}>
+        <StyledLinkTrigger>
+          <ChipLink href={url} color="secondary">
+            {isValidUrl(url) ? getUrlHostnameOrThrow(url) : url}
+          </ChipLink>
+        </StyledLinkTrigger>
+      </Tooltip>
+    )}
+  </TableCell>
+);

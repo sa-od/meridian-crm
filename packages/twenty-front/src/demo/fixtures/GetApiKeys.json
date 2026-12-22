@@ -1,0 +1,1 @@
+{"data":{"apiKeys":[{"id":"20202020-f401-4d8a-a731-64d007c27bad","name":"My api key","expiresAt":"2126-11-25T16:33:52.154Z","revokedAt":null,"role":{"id":"01a28f27-3335-70d6-b37e-94fb730e01cb","label":"Admin","icon":"IconUserCog","__typename":"Role"},"__typename":"ApiKey"}]}}

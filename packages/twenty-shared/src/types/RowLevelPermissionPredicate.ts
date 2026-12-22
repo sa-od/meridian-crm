@@ -1,0 +1,16 @@
+import { type RowLevelPermissionPredicateOperand } from '@/types/RowLevelPermissionPredicateOperand';
+import { type RowLevelPermissionPredicateValue } from '@/types/RowLevelPermissionPredicateValue';
+
+export type RowLevelPermissionPredicate = {
+  id: string;
+  fieldMetadataId: string;
+  relationFieldMetadataId?: string | null;
+  objectMetadataId: string;
+  operand: RowLevelPermissionPredicateOperand;
+  value: RowLevelPermissionPredicateValue;
+  subFieldName: string | null;
+  rowLevelPermissionPredicateGroupId: string | null;
+  workspaceMemberFieldMetadataId: string | null;
+  workspaceMemberSubFieldName: string | null;
+  roleId: string;
+};

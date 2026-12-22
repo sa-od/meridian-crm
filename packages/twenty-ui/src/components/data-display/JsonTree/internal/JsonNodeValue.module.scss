@@ -1,0 +1,24 @@
+@use './JsonTreeButton';
+
+.text {
+  align-items: center;
+  box-sizing: border-box;
+  color: var(--t-font-color-tertiary);
+  display: inline-flex;
+  height: 24px;
+  line-height: 1;
+}
+
+.blue {
+  color: var(--t-color-blue8);
+}
+
+.red {
+  color: var(--t-color-red8);
+}
+
+.button {
+  @include JsonTreeButton.json-tree-button;
+
+  line-height: 1;
+}

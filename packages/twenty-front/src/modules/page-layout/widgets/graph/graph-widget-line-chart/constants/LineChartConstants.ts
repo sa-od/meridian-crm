@@ -1,0 +1,4 @@
+export const LINE_CHART_CONSTANTS = {
+  MAXIMUM_NUMBER_OF_DATA_POINTS: 100,
+  IS_STACKED_DEFAULT: true,
+} as const;

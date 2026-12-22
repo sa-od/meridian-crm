@@ -1,0 +1,15 @@
+import { EXPRESSION_FUNCTIONS } from 'twenty-shared/constants';
+import { isExpressionFunctionName } from 'twenty-shared/utils';
+
+import { VALIDATION_RULE_FUNCTION_DESCRIPTIONS } from '@/validation-rules/constants/ValidationRuleFunctionDescriptions';
+import { type ValidationRuleSyntaxDefinition } from '@/validation-rules/types/ValidationRuleSyntaxDefinition';
+
+export const getValidationRuleFunctionDefinitions =
+  (): ValidationRuleSyntaxDefinition[] =>
+    Object.keys(EXPRESSION_FUNCTIONS)
+      .filter(isExpressionFunctionName)
+      .map((name) => ({
+        name,
+        signature: EXPRESSION_FUNCTIONS[name].signature,
+        description: VALIDATION_RULE_FUNCTION_DESCRIPTIONS[name],
+      }));

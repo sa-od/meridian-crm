@@ -1,0 +1,74 @@
+import { RECORD_TABLE_ROW_HEIGHT } from '@/object-record/record-table/constants/RecordTableRowHeight';
+import { RecordTableColumnAggregateFooterCellContext } from '@/object-record/record-table/record-table-footer/components/RecordTableColumnAggregateFooterCellContext';
+import { styled } from '@linaria/react';
+import { Trans } from '@lingui/react/macro';
+import { useContext } from 'react';
+import { isDefined } from 'twenty-shared/utils';
+import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
+import { themeCssVariables } from 'twenty-ui/theme';
+
+const StyledText = styled.span`
+  align-items: center;
+  display: flex;
+  flex-grow: 1;
+  gap: 4px;
+  height: 20px;
+  overflow: hidden;
+  padding-left: ${themeCssVariables.spacing[2]};
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+  z-index: 1;
+`;
+
+const StyledValueContainer = styled.div`
+  -ms-overflow-style: none;
+  align-items: center;
+  display: flex;
+  gap: 4px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  height: ${RECORD_TABLE_ROW_HEIGHT}px;
+  justify-content: flex-end;
+  overflow-x: auto;
+  padding: 0 8px;
+  scrollbar-width: none;
+  white-space: nowrap;
+`;
+
+const StyledValue = styled.div`
+  color: ${themeCssVariables.font.color.primary};
+  max-width: 100%;
+`;
+
+export const RecordTableColumnAggregateFooterValue = ({
+  dropdownId,
+}: {
+  dropdownId: string;
+}) => {
+  const { aggregate } = useContext(RecordTableColumnAggregateFooterCellContext);
+
+  if (!isDefined(aggregate)) {
+    const sanitizedId = `tooltip-${dropdownId.replace(/[^a-zA-Z0-9-_]/g, '-')}`;
+
+    return (
+      <StyledText id={sanitizedId}>
+        <Trans>Calculate</Trans>
+      </StyledText>
+    );
+  }
+
+  return (
+    <StyledValueContainer>
+      {!aggregate.isLoading && (
+        <>
+          <OverflowingTextWithTooltip text={aggregate.aggregateLabel} />
+          <StyledValue>{aggregate.aggregateValue}</StyledValue>
+        </>
+      )}
+    </StyledValueContainer>
+  );
+};
